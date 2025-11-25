@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace MiniGameCollection.Games2025.Team04
 {
@@ -70,6 +71,12 @@ namespace MiniGameCollection.Games2025.Team04
         protected override void OnGameEnd()
         {
             Started = false;
+            Invoke("ReloadScene", 3f);
+        }
+
+        private void ReloadScene()
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
 
         // Update is called once per frame
